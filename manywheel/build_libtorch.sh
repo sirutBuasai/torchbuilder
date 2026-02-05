@@ -118,6 +118,7 @@ fi
     set -x
 
     mkdir -p build
+    cuobjdump -lelf /usr/local/cuda/lib64/libnccl_static.a | grep sm_
 
     time CMAKE_ARGS=${CMAKE_ARGS[@]} \
         EXTRA_CAFFE2_CMAKE_FLAGS="${EXTRA_CAFFE2_CMAKE_FLAGS[@]} $STATIC_CMAKE_FLAG" \
