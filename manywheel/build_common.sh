@@ -169,6 +169,7 @@ echo "Calling setup.py bdist at $(date)"
 
 if [[ "$USE_SPLIT_BUILD" == "true" ]]; then
     echo "Calling setup.py bdist_wheel for split build (BUILD_LIBTORCH_WHL)"
+    cuobjdump -lelf /usr/local/cuda/lib64/libnccl_static.a | grep sm_
     time EXTRA_CAFFE2_CMAKE_FLAGS=${EXTRA_CAFFE2_CMAKE_FLAGS[@]} \
     BUILD_LIBTORCH_WHL=1 BUILD_PYTHON_ONLY=0 \
     BUILD_LIBTORCH_CPU_WITH_DEBUG=$BUILD_DEBUG_INFO \
