@@ -183,8 +183,6 @@ if [[ "$USE_SPLIT_BUILD" == "true" ]]; then
     python setup.py bdist_wheel -d /tmp/$WHEELHOUSE_DIR --cmake
     echo "Finished setup.py bdist_wheel for split build (BUILD_PYTHON_ONLY)"
 else
-    cuobjdump -lelf /usr/local/cuda/lib64/libnccl_static.a | grep sm_
-    exit 1
     time CMAKE_ARGS=${CMAKE_ARGS[@]} \
         EXTRA_CAFFE2_CMAKE_FLAGS=${EXTRA_CAFFE2_CMAKE_FLAGS[@]} \
         BUILD_LIBTORCH_CPU_WITH_DEBUG=$BUILD_DEBUG_INFO \
