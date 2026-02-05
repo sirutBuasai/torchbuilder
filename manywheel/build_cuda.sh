@@ -57,7 +57,7 @@ fi
 
 cuda_version_nodot=$(echo $CUDA_VERSION | tr -d '.')
 
-TORCH_CUDA_ARCH_LIST="5.0;6.0;7.0;7.5;8.0;8.6"
+TORCH_CUDA_ARCH_LIST="6.0;7.0;7.5;8.0;8.6"
 case ${CUDA_VERSION} in
     12.4)
         if [[ "$GPU_ARCH_TYPE" = "cuda-aarch64" ]]; then
@@ -272,6 +272,7 @@ export DESIRED_CUDA="$cuda_version_nodot"
 # Switch `/usr/local/cuda` to the desired CUDA version
 rm -rf /usr/local/cuda || true
 ln -s "/usr/local/cuda-${CUDA_VERSION}" /usr/local/cuda
+ls -la /usr/local/cuda
 
 # Switch `/usr/local/magma` to the desired CUDA version
 rm -rf /usr/local/magma || true
